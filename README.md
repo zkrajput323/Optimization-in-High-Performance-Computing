@@ -78,39 +78,33 @@ excludes geometrically overlapping particles across cell boundaries, so the
 collision counts describe this model only.
 
 The numerical and boundary corrections preserve the brute-force traversal.
-Cell-based spatial partitioning is the planned HPC optimization.
+Phase 6 implements cell-based spatial partitioning as the selected HPC
+optimization.
 
 ## Phase 5 baseline performance measurement
 
-Phase 5 measures the Phase 4 brute-force baseline before applying cell-based
-spatial partitioning. Run commands from the project root with the configured
-virtual environment.
+Phase 5 measured the Phase 4 brute-force baseline before Phase 6 added
+cell-based spatial partitioning. The commands below demonstrate baseline
+benchmarking, profiling, and plotting using small inputs and fresh output
+directories. Run them from the project root with the configured virtual
+environment.
 
 ```powershell
-# Smoke test with 20 particles per distribution
-.\.venv\Scripts\python.exe -m benchmarks.benchmark --smoke --output-dir results/smoke
+$runRoot = Join-Path $env:TEMP ('hpc-baseline-demo-' + [guid]::NewGuid().ToString('N'))
+$baselineDir = Join-Path $runRoot 'baseline'
+.\.venv\Scripts\python.exe -m benchmarks.benchmark --algorithm baseline --particle-counts 100 1000 --distributions uniform clustered worst-case --output-dir $baselineDir
+.\.venv\Scripts\python.exe -m benchmarks.profiler --algorithm baseline --particle-counts 100 --distributions uniform --output-dir (Join-Path $runRoot 'baseline-profile')
 
-# Full matrix, with separate timing and traced-memory workers
-.\.venv\Scripts\python.exe -m benchmarks.benchmark --output-dir results --timeout-seconds 300 --memory-limit-mib 10240
-
-# One distribution across all particle counts
-.\.venv\Scripts\python.exe -m benchmarks.benchmark --distributions clustered --output-dir results/clustered
-
-# One particle count across all distributions
-.\.venv\Scripts\python.exe -m benchmarks.benchmark --particle-counts 1000 --output-dir results/n1000
-
-# Three representative CPU profiles
-.\.venv\Scripts\python.exe -m benchmarks.profiler --output-dir results --timeout-seconds 300 --memory-limit-mib 10240
-
-# Generate five PNG charts from the exported summary CSV
-.\.venv\Scripts\python.exe -m benchmarks.graphs --results-csv results/baseline_results.csv --output-dir results/performance_charts
+# Generate baseline-only charts from the summary CSV just generated
+.\.venv\Scripts\python.exe -m benchmarks.graphs --results-csv (Join-Path $baselineDir 'baseline_results.csv') --output-dir (Join-Path $runRoot 'baseline-charts')
 
 # Run the full test suite
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-The full design uses 100, 500, 1,000, 5,000, and 10,000 particles with uniform,
-clustered, and worst-case distributions for 15 configurations. All runs use
+The historical Phase 5 design used 100, 500, 1,000, 5,000, and 10,000
+particles with uniform, clustered, and worst-case distributions for 15
+configurations. Those runs used
 a 100.0 by 100.0 domain, cell size 10.0, radius 0.5, and seed 42. Increasing
 particle count in this fixed grid increases density. The experiment gives no
 basis to assume linear scaling for the future optimized algorithm under
@@ -128,13 +122,90 @@ dependency versions, and worker resource and garbage collection settings.
 The OS enforces the worker process-memory cap. The available-memory reserve
 is a launch-time check and can change as other processes allocate memory.
 
-The harness checks common result invariants and delegates candidate and
-distance-check expectations to the selected algorithm's validator. Only
-the brute-force baseline is registered. Validation and pair fingerprinting
-run outside measurement. Cyclic garbage collection uses the worker's
-interpreter settings without explicit collections between repetitions.
+Phase 5 used only the brute-force baseline. Phase 6 registered the optimized
+algorithm alongside it. Baseline remains the default, and
+`--algorithm optimized` selects the cell-based traversal. The harness checks
+common result invariants and delegates workload expectations to the selected
+algorithm's validator. Validation and pair fingerprinting run outside
+measurement. Cyclic garbage collection follows the worker's interpreter
+settings without explicit collections between repetitions.
 
 The test suite includes small resource, measurement-boundary, provenance,
 and graph-validation checks. Phase 7 should use the same protocol and GC
 policy for both algorithms and collect fresh paired baseline and optimized
 measurements if needed for a fair comparison.
+
+## Phase 6 same-cell traversal
+
+The optimized algorithm groups references to the existing particles by
+`cell_id` in an occupied-cell dictionary of type
+`dict[tuple[int, int], list[Particle]]`. It then visits each unique unordered
+pair within each occupied cell. It uses the same geometric helper as the
+baseline, including its treatment of touching and extreme numerical values.
+This academic model intentionally excludes cross-cell collisions, even
+when particles geometrically overlap. A general-purpose physical
+simulation would need to consider such interactions.
+
+The baseline visits `n(n−1)/2` candidates. The optimized algorithm visits
+`sum(m_c(m_c−1)/2)`, where `m_c` is the occupancy of cell `c`. Every
+optimized candidate invokes the geometric check. Cross-cell candidates
+visited and skipped are zero. Avoided comparisons are the difference
+between the two candidate counts, and the reduction percentage divides
+that difference by the baseline count, or reports zero for no pairs.
+Candidate reduction alone does not predict execution-time speedup.
+Both traversals update local counters and construct the result after
+enumeration. This aligns counter bookkeeping. Whole-call timings still
+include other differences, including optimized dictionary grouping.
+
+The baseline takes **O(n²)** time and **O(1)** auxiliary space apart from
+input and output. With average-case dictionary operations and ordinary
+constant-cost particle operations, optimized grouping takes expected
+**O(n)** time and **O(n)** extra space. Total expected time is
+**O(n + sum(m_c²))**. Both algorithms require **O(k)** space for their
+`k` collision pairs. Bounded occupancy can yield near-linear expected
+runtime. A fixed number of cells with growing density can still yield
+quadratic growth. Uniform input typically spreads occupancy most evenly.
+Clustered input concentrates more pairs in a few cells. In the one-cell
+worst case all pairs remain eligible, and dictionary overhead can make the
+optimized run slower.
+
+```powershell
+.\.venv\Scripts\python.exe main.py --algorithm baseline --num-particles 100
+.\.venv\Scripts\python.exe main.py --algorithm optimized --num-particles 100 --distribution clustered
+.\.venv\Scripts\python.exe main.py --algorithm both --num-particles 100 --distribution worst-case
+
+$smokeRoot = Join-Path $env:TEMP ('hpc-phase6-' + [guid]::NewGuid().ToString('N'))
+.\.venv\Scripts\python.exe -m benchmarks.benchmark --algorithm optimized --particle-counts 100 --distributions uniform clustered worst-case --warmup-runs 1 --measured-runs 5 --seed 42 --output-dir (Join-Path $smokeRoot 'optimized')
+.\.venv\Scripts\python.exe -m benchmarks.profiler --algorithm optimized --particle-counts 100 --distributions uniform --seed 42 --output-dir (Join-Path $smokeRoot 'optimized-profile')
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Baseline remains the default in all three commands. CLI `both` mode is
+for small correctness demonstrations. It shares one input between both
+algorithms, compares exact collision-pair sets and workload counters,
+and can retain both result sets at once. It exits unsuccessfully on a
+mismatch. Dedicated tests check exact pair equality across seeds, sizes,
+distributions, shuffled inputs, and numerical edge cases.
+
+Benchmark protocol 2 measures the full optimized call, including
+construction of the occupied-cell dictionary on each repetition. The
+occupancy validator runs separately, outside timing and memory tracing.
+Resource admission adds a conservative 256 bytes per particle for optimized
+grouping, alongside the existing input and collision-output estimates.
+Optimized files use the `optimized_` prefix, including CSVs, the profile,
+and provenance JSON. Benchmark `expected_comparisons` is the all-pairs
+reference for both algorithms. `skipped_comparisons` counts only visited
+non-distance-checked candidates. Calculate avoided comparisons separately
+using baseline candidates minus optimized candidates.
+
+The Phase 6 smoke runs are integration checks. Phase 7 will collect fresh
+paired measurements using the same harness, hardware, datasets, garbage
+collection policy, and measurement boundaries.
+
+Before official Phase 7 experiments, require a completeness check for the
+expected configurations, successful timing and memory statuses, timing
+sample counts, matching dataset parameters and collision fingerprints,
+and correct workload counters. Check resource failures and incomplete or
+interrupted outputs, and require every baseline configuration to have a
+matching optimized configuration. A successful process exit code alone
+does not establish that the matrix completed.

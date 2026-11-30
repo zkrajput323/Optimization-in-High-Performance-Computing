@@ -14,6 +14,7 @@ PROCESS_ALLOWANCE = 128 * MIB
 SYSTEM_RESERVE = 2_048 * MIB
 DATASET_BYTES_PER_PARTICLE = 1024
 RESULT_BYTES_PER_PAIR = 192
+GROUPING_BYTES_PER_PARTICLE = 256
 
 
 class ResourceLimitError(RuntimeError):
@@ -71,10 +72,13 @@ def memory_admission(requested_mib: int) -> MemoryAdmission:
 
 
 def check_memory_budget(
-    limit: int, count: int, particles: Sequence[Particle] | None = None
+    limit: int, count: int, particles: Sequence[Particle] | None = None, *,
+    grouping: bool = False,
 ) -> None:
     """Screen dataset size and a conservative same-cell result estimate."""
     estimate = PROCESS_ALLOWANCE + count * DATASET_BYTES_PER_PARTICLE
+    if grouping:
+        estimate += count * GROUPING_BYTES_PER_PARTICLE
     if particles is not None:
         counts = Counter(p.cell_id for p in particles)
         eligible = sum(size * (size - 1) // 2 for size in counts.values())

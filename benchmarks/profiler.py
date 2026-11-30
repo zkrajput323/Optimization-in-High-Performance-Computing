@@ -1,4 +1,4 @@
-"""Profile representative baseline calls with cProfile and pstats."""
+"""Profile representative collision detection calls with cProfile and pstats."""
 
 import argparse
 import cProfile
@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from benchmarks.benchmark import (
+    ALGORITHMS,
     Algorithm,
     Configuration,
     ResourceLimits,
@@ -69,21 +70,28 @@ def profile_configuration(
 
 
 def run_profiles(
-    configurations: Sequence[Configuration], limits: ResourceLimits, output: Path
+    configurations: Sequence[Configuration], limits: ResourceLimits, output: Path,
+    *, algorithm: str = "baseline",
 ) -> None:
     """Write profiles incrementally and retain a status for every case."""
+    if algorithm not in ALGORITHMS:
+        raise ValueError(f"Unknown profiling algorithm: {algorithm}")
     output.mkdir(parents=True, exist_ok=True)
-    report_path = output / "baseline_profile.txt"
-    environment_path = output / "profiler_environment.json"
+    report_path = output / f"{algorithm}_profile.txt"
+    environment_name = (
+        "profiler_environment.json" if algorithm == "baseline"
+        else f"{algorithm}_profiler_environment.json"
+    )
+    environment_path = output / environment_name
     for path in (report_path, environment_path):
         if path.exists():
             raise FileExistsError(f"{path.name} exists; choose a new output directory")
-    metadata = environment_record(configurations, limits)
+    metadata = environment_record(configurations, limits, algorithm=algorithm)
     metadata["profiling_methodology"] = "cProfile around algorithm calls only"
     with report_path.open("x", encoding="utf-8") as stream:
         write_environment(environment_path, metadata, initial=True)
         stream.write(
-            f"Phase 5 baseline CPU profiles, {datetime.now(timezone.utc).isoformat()}\n"
+            f"{algorithm.capitalize()} CPU profiles, {datetime.now(timezone.utc).isoformat()}\n"
             f"Worker wall timeout: {limits.timeout_seconds:g} s; "
             f"configured process cap: {limits.memory_limit_mib:,} MiB\n"
             "tottime excludes subcalls; cumtime includes them. Times are seconds.\n"
@@ -91,7 +99,7 @@ def run_profiles(
         )
         stream.flush()
         for config in configurations:
-            result = run_worker("profile", config, limits)
+            result = run_worker("profile", config, limits, algorithm=algorithm)
             stream.write(
                 f"\n=== {config.distribution}, {config.num_particles:,} particles ===\n"
                 f"Domain: {config.simulation_width} x {config.simulation_height}; "
@@ -120,7 +128,10 @@ def main() -> None:
         pairs = [(count, name) for count in args.particle_counts for name in distributions]
     try:
         configs = configurations_from_args(args, pairs)
-        run_profiles(configs, ResourceLimits(args.timeout_seconds, args.memory_limit_mib), args.output_dir)
+        run_profiles(
+            configs, ResourceLimits(args.timeout_seconds, args.memory_limit_mib),
+            args.output_dir, algorithm=args.algorithm,
+        )
     except (ValueError, OSError) as error:
         parser.error(str(error))
 

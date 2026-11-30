@@ -12,10 +12,10 @@ import statistics
 import subprocess
 import sys
 import tracemalloc
-from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+from functools import partial
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from time import perf_counter_ns
@@ -23,6 +23,7 @@ from typing import TypedDict
 
 from benchmarks.resources import (
     DATASET_BYTES_PER_PARTICLE,
+    GROUPING_BYTES_PER_PARTICLE,
     MIB,
     PROCESS_ALLOWANCE,
     RESULT_BYTES_PER_PAIR,
@@ -45,6 +46,7 @@ from src.data_generator import (
     generate_particles,
 )
 from src.particle import Particle
+from src.optimized import optimized_collision_detection, same_cell_pair_count
 
 COUNTS = (100, 500, 1_000, 5_000, 10_000)
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -53,7 +55,7 @@ PROVENANCE_SOURCES = (
     "benchmarks/__init__.py", "benchmarks/benchmark.py", "benchmarks/profiler.py",
     "benchmarks/resources.py", "benchmarks/graphs.py", "src/__init__.py",
     "src/baseline.py", "src/particle.py", "src/collision_utils.py",
-    "src/data_generator.py",
+    "src/data_generator.py", "src/optimized.py",
 )
 SUMMARY_COLUMNS = (
     "algorithm distribution num_particles simulation_width simulation_height "
@@ -157,8 +159,7 @@ def validate_baseline_candidates(result: CollisionResult, count: int) -> None:
 def baseline_validator(particles: Sequence[Particle]) -> WorkloadValidator:
     """Build a validator with an independent same-cell occupancy count."""
     count = len(particles)
-    occupancy = Counter(particle.cell_id for particle in particles)
-    expected_checks = sum(expected_comparisons(size) for size in occupancy.values())
+    expected_checks = same_cell_pair_count(particles)
 
     def validate(result: CollisionResult) -> None:
         validate_baseline_candidates(result, count)
@@ -168,9 +169,25 @@ def baseline_validator(particles: Sequence[Particle]) -> WorkloadValidator:
     return validate
 
 
+def optimized_validator(particles: Sequence[Particle]) -> WorkloadValidator:
+    """Validate the visited candidate and distance counts against occupancy."""
+    expected = same_cell_pair_count(particles)
+
+    def validate(result: CollisionResult) -> None:
+        if result.comparisons != expected:
+            raise ValueError("optimized candidate count differs from same-cell occupancy")
+        if result.distance_checks != expected:
+            raise ValueError("optimized distance-check count differs from same-cell occupancy")
+
+    return validate
+
+
 ALGORITHMS: dict[str, tuple[
     Algorithm, Callable[[Sequence[Particle]], WorkloadValidator]
-]] = {"baseline": (baseline_collision_detection, baseline_validator)}
+]] = {
+    "baseline": (baseline_collision_detection, baseline_validator),
+    "optimized": (optimized_collision_detection, optimized_validator),
+}
 
 
 def common_workload(result: CollisionResult, count: int) -> Workload:
@@ -293,15 +310,17 @@ def worker(mode: str, parameters: str) -> None:
     try:
         config = Configuration(**request["config"])
         limit = request["memory_bytes"]
-        check_memory_budget(limit, config.num_particles)
+        selected = request["algorithm"]
+        algorithm, make_validator = ALGORITHMS[selected]
+        grouping = selected == "optimized"
+        check_memory_budget(limit, config.num_particles, grouping=grouping)
         applied = enforce_memory_limit(limit)
         emit_json({"worker_setup": {
             "applied_process_memory_bytes": applied,
             "garbage_collection": garbage_collection_settings(),
         }})
         particles = config.dataset()
-        check_memory_budget(applied, config.num_particles, particles)
-        algorithm, make_validator = ALGORITHMS[request["algorithm"]]
+        check_memory_budget(applied, config.num_particles, particles, grouping=grouping)
         validator = make_validator(particles)
         if mode == "timing":
             result = time_configuration(
@@ -453,7 +472,8 @@ def dependency_versions() -> dict[str, str | None]:
 
 
 def environment_record(
-    configurations: Sequence[Configuration], limits: ResourceLimits
+    configurations: Sequence[Configuration], limits: ResourceLimits, *,
+    algorithm: str = "baseline",
 ) -> dict:
     """Record reproducibility metadata without usernames or personal paths."""
     available, total = system_memory()
@@ -461,6 +481,7 @@ def environment_record(
     dependencies = dependency_versions()
     return {
         "protocol_version": PROTOCOL_VERSION,
+        "algorithm": algorithm,
         "source_sha256": source_hashes(PROJECT_ROOT, PROVENANCE_SOURCES),
         "garbage_collection": garbage_collection_settings(),
         "workers": [],
@@ -486,6 +507,9 @@ def environment_record(
             "available_memory_reserve_mib": SYSTEM_RESERVE // MIB,
             "process_base_allowance_mib": PROCESS_ALLOWANCE // MIB,
             "dataset_allowance_bytes_per_particle": DATASET_BYTES_PER_PARTICLE,
+            "grouping_allowance_bytes_per_particle": (
+                GROUPING_BYTES_PER_PARTICLE if algorithm == "optimized" else 0
+            ),
             "result_allowance_bytes_per_same_cell_pair": RESULT_BYTES_PER_PAIR,
         },
     }
@@ -509,21 +533,26 @@ def record_worker(path: Path, metadata: dict, outcome: dict) -> None:
 
 
 def run_benchmark(
-    configurations: Sequence[Configuration], limits: ResourceLimits, output: Path
+    configurations: Sequence[Configuration], limits: ResourceLimits, output: Path,
+    *, algorithm: str = "baseline",
 ) -> None:
     """Run all timing workers, then all memory workers, preserving partial CSVs."""
+    if algorithm not in ALGORITHMS:
+        raise ValueError(f"Unknown benchmark algorithm: {algorithm}")
+    run = run_worker if algorithm == "baseline" else partial(run_worker, algorithm=algorithm)
     output.mkdir(parents=True, exist_ok=True)
-    summary_path = output / "baseline_results.csv"
-    raw_path = output / "baseline_raw_timings.csv"
-    environment_path = output / "environment.json"
+    summary_path = output / f"{algorithm}_results.csv"
+    raw_path = output / f"{algorithm}_raw_timings.csv"
+    environment_name = "environment.json" if algorithm == "baseline" else f"{algorithm}_environment.json"
+    environment_path = output / environment_name
     for path in (summary_path, raw_path, environment_path):
         if path.exists():
             raise FileExistsError(f"{path.name} exists; choose a new output directory")
-    metadata = environment_record(configurations, limits)
+    metadata = environment_record(configurations, limits, algorithm=algorithm)
     write_environment(environment_path, metadata, initial=True)
     rows = [
         {
-            "algorithm": "baseline", **asdict(config),
+            "algorithm": algorithm, **asdict(config),
             "expected_comparisons": expected_comparisons(config.num_particles),
             "execution_status": "pending", "memory_measurement_status": "pending",
             "notes": "",
@@ -535,7 +564,7 @@ def run_benchmark(
     write_csv(summary_path, SUMMARY_COLUMNS, rows)
     write_csv(raw_path, RAW_COLUMNS, raw_rows)
     for config, row in zip(configurations, rows):
-        outcome = run_worker("timing", config, limits)
+        outcome = run("timing", config, limits)
         row["execution_status"] = outcome["status"]
         raw_rows.extend(
             {
@@ -554,7 +583,7 @@ def run_benchmark(
         record_worker(environment_path, metadata, outcome)
         print(f"Timing {config.distribution} {config.num_particles:,}: {outcome['status']}", flush=True)
     for config, row, signature in zip(configurations, rows, signatures):
-        outcome = run_worker("memory", config, limits)
+        outcome = run("memory", config, limits)
         if outcome["status"] == "ok" and signature is not None:
             expected = {key: row[key] for key in outcome["workload"]}
             if signature != outcome["pair_digest"] or expected != outcome["workload"]:
@@ -580,6 +609,7 @@ def run_benchmark(
 def add_arguments(parser: argparse.ArgumentParser, *, profile: bool = False) -> None:
     """Add shared benchmark and profiler settings to a parser."""
     parser.add_argument("--particle-counts", type=int, nargs="+")
+    parser.add_argument("--algorithm", choices=ALGORITHMS, default="baseline")
     parser.add_argument("--distributions", choices=DISTRIBUTIONS, nargs="+")
     parser.add_argument("--width", type=float, default=DEFAULT_WIDTH)
     parser.add_argument("--height", type=float, default=DEFAULT_HEIGHT)
@@ -622,7 +652,7 @@ def main() -> None:
             args, ((count, scenario) for count in counts for scenario in distributions)
         )
         limits = ResourceLimits(args.timeout_seconds, args.memory_limit_mib)
-        run_benchmark(configs, limits, args.output_dir)
+        run_benchmark(configs, limits, args.output_dir, algorithm=args.algorithm)
     except (ValueError, OSError) as error:
         parser.error(str(error))
 
