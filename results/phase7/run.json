@@ -1,0 +1,2171 @@
+{
+  "environment": {
+    "protocol_version": "2",
+    "algorithm": "paired baseline and optimized",
+    "source_sha256": {
+      "benchmarks/__init__.py": "499f2e239a74a520c06cac74d8a0d2eb9d28d6b737b4835c45194c2e432c26af",
+      "benchmarks/benchmark.py": "25d72120092d3dde90d24e0e457653ee52170c21b2c7acd83ea9d57a4c361709",
+      "benchmarks/graphs.py": "441fd43995ad51a7337354cdf2458defe0e5a2846b90fe454857460cacc27d56",
+      "benchmarks/profiler.py": "c69db7e803361e99f531af0ae29af6165e60435fc258ef6de76497d333d3cbea",
+      "benchmarks/resources.py": "e4bae2e95360426fda10855827fb4c35cf8837bfc3aca5b38814bcd7ce3a6a48",
+      "src/__init__.py": "194d61d6b2ecb5a319208618f75c1388dfbd829e9dee92de050dfd54bf527849",
+      "src/baseline.py": "407222a1ea7baa461ba3377a41d8e8ae136279e1f3c7b5c112f5186844445028",
+      "src/collision_utils.py": "22c0e8552c635a1606b8b663d70786f178482ce54ba08792400a1eabeba700e7",
+      "src/data_generator.py": "3cf5b2d4f72e745e8ae9eeffd2dede8c79844e9b4472fdb6b17a9fac57ec90dc",
+      "src/optimized.py": "016f2d44579e37ab1917b1cf027b69a24086f3c8b71e826c6054a4edf51f708f",
+      "src/particle.py": "39a3b518fffd687c98222e307aa4a3381d288553b41291502a537694f191e1ba"
+    },
+    "garbage_collection": {
+      "enabled": true,
+      "thresholds": [
+        2000,
+        10,
+        0
+      ],
+      "explicit_collection_between_repetitions": false
+    },
+    "workers": [],
+    "python_version": "3.14.3",
+    "python_implementation": "CPython",
+    "operating_system": "Windows",
+    "operating_system_version": "10.0.26300",
+    "processor_model": "Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz",
+    "cpu_architecture": "AMD64",
+    "logical_cpu_count": 8,
+    "available_system_memory_bytes": 15710969856,
+    "total_system_memory_bytes": 33652318208,
+    "matplotlib_version": "3.11.2",
+    "dependency_versions": {
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0"
+    },
+    "benchmark_started_utc": "2026-11-30T04:28:28.764939+00:00",
+    "git_commit": "e0a092670d9c036f488e9d476a2831a02852b9f6",
+    "git_working_tree_status": "dirty",
+    "configurations": [
+      {
+        "num_particles": 100,
+        "distribution": "uniform",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      {
+        "num_particles": 100,
+        "distribution": "clustered",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      {
+        "num_particles": 100,
+        "distribution": "worst-case",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      {
+        "num_particles": 1000,
+        "distribution": "uniform",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      {
+        "num_particles": 1000,
+        "distribution": "clustered",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      {
+        "num_particles": 1000,
+        "distribution": "worst-case",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      {
+        "num_particles": 5000,
+        "distribution": "uniform",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      {
+        "num_particles": 5000,
+        "distribution": "clustered",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      {
+        "num_particles": 5000,
+        "distribution": "worst-case",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      }
+    ],
+    "timing_methodology": "perf_counter_ns around only the full algorithm call; median seconds",
+    "memory_methodology": "separate tracemalloc run; dataset created before tracing; bytes and MiB",
+    "resource_limits": {
+      "timeout_seconds": 300,
+      "memory_limit_mib": 10240,
+      "available_memory_reserve_mib": 2048,
+      "process_base_allowance_mib": 128,
+      "dataset_allowance_bytes_per_particle": 1024,
+      "grouping_allowance_bytes_per_particle": 0,
+      "result_allowance_bytes_per_same_cell_pair": 192
+    }
+  },
+  "comparison_script_sha256": "9ff33cb5ec08aa648a67847c42701fb5d6d8c218436c1dd34ff3e70f839d3e0b",
+  "order_policy": "Alternate algorithm order by configuration for timing and memory; serial workers",
+  "pairs": [
+    {
+      "configuration": {
+        "num_particles": 100,
+        "distribution": "uniform",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "baseline",
+        "optimized"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              0.0009946,
+              0.0012573,
+              0.0009897
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4950,
+              "expected_comparisons": 4950,
+              "distance_checks": 48,
+              "skipped_comparisons": 4902,
+              "skipped_comparison_percentage": 99.03030303030303,
+              "collision_count": 1
+            },
+            "pair_digest": "ecc24ff473f817f99508d41c8057c830cfaa364cb583e573da97a883ce000cd5",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15713714176,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "ecc24ff473f817f99508d41c8057c830cfaa364cb583e573da97a883ce000cd5"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4950,
+              "expected_comparisons": 4950,
+              "distance_checks": 48,
+              "skipped_comparisons": 4902,
+              "skipped_comparison_percentage": 99.03030303030303,
+              "collision_count": 1
+            },
+            "pair_digest": "ecc24ff473f817f99508d41c8057c830cfaa364cb583e573da97a883ce000cd5",
+            "current_memory_bytes": 744,
+            "peak_memory_bytes": 744,
+            "peak_memory_mib": 0.00070953369140625,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15715983360,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "ecc24ff473f817f99508d41c8057c830cfaa364cb583e573da97a883ce000cd5"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              0.0001731,
+              0.0001522,
+              0.000149
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 48,
+              "expected_comparisons": 4950,
+              "distance_checks": 48,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 1
+            },
+            "pair_digest": "ecc24ff473f817f99508d41c8057c830cfaa364cb583e573da97a883ce000cd5",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15717478400,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "ecc24ff473f817f99508d41c8057c830cfaa364cb583e573da97a883ce000cd5"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 48,
+              "expected_comparisons": 4950,
+              "distance_checks": 48,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 1
+            },
+            "pair_digest": "ecc24ff473f817f99508d41c8057c830cfaa364cb583e573da97a883ce000cd5",
+            "current_memory_bytes": 2808,
+            "peak_memory_bytes": 7024,
+            "peak_memory_mib": 0.0066986083984375,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15716225024,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "ecc24ff473f817f99508d41c8057c830cfaa364cb583e573da97a883ce000cd5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "num_particles": 100,
+        "distribution": "clustered",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "optimized",
+        "baseline"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              0.0022869,
+              0.0025242,
+              0.0022952
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4950,
+              "expected_comparisons": 4950,
+              "distance_checks": 1297,
+              "skipped_comparisons": 3653,
+              "skipped_comparison_percentage": 73.79797979797979,
+              "collision_count": 41
+            },
+            "pair_digest": "48148e8737a59dea8b12e1d48459de9b00cd0699d52a3fdadc1b00acf4bafd84",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15712219136,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "48148e8737a59dea8b12e1d48459de9b00cd0699d52a3fdadc1b00acf4bafd84"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4950,
+              "expected_comparisons": 4950,
+              "distance_checks": 1297,
+              "skipped_comparisons": 3653,
+              "skipped_comparison_percentage": 73.79797979797979,
+              "collision_count": 41
+            },
+            "pair_digest": "48148e8737a59dea8b12e1d48459de9b00cd0699d52a3fdadc1b00acf4bafd84",
+            "current_memory_bytes": 5280,
+            "peak_memory_bytes": 5280,
+            "peak_memory_mib": 0.005035400390625,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15720792064,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "48148e8737a59dea8b12e1d48459de9b00cd0699d52a3fdadc1b00acf4bafd84"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              0.0016163,
+              0.0012984,
+              0.0015655
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 1297,
+              "expected_comparisons": 4950,
+              "distance_checks": 1297,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 41
+            },
+            "pair_digest": "48148e8737a59dea8b12e1d48459de9b00cd0699d52a3fdadc1b00acf4bafd84",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15718461440,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "48148e8737a59dea8b12e1d48459de9b00cd0699d52a3fdadc1b00acf4bafd84"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 1297,
+              "expected_comparisons": 4950,
+              "distance_checks": 1297,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 41
+            },
+            "pair_digest": "48148e8737a59dea8b12e1d48459de9b00cd0699d52a3fdadc1b00acf4bafd84",
+            "current_memory_bytes": 5216,
+            "peak_memory_bytes": 6336,
+            "peak_memory_mib": 0.00604248046875,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15709106176,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "48148e8737a59dea8b12e1d48459de9b00cd0699d52a3fdadc1b00acf4bafd84"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "num_particles": 100,
+        "distribution": "worst-case",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "baseline",
+        "optimized"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              0.0050036,
+              0.0051785,
+              0.0050286
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4950,
+              "expected_comparisons": 4950,
+              "distance_checks": 4950,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 146
+            },
+            "pair_digest": "dc057df906e654f03a6f0de0ca3ca812f841d53dfe6e720e9f6b028395c44af0",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15709257728,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "dc057df906e654f03a6f0de0ca3ca812f841d53dfe6e720e9f6b028395c44af0"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4950,
+              "expected_comparisons": 4950,
+              "distance_checks": 4950,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 146
+            },
+            "pair_digest": "dc057df906e654f03a6f0de0ca3ca812f841d53dfe6e720e9f6b028395c44af0",
+            "current_memory_bytes": 18216,
+            "peak_memory_bytes": 18216,
+            "peak_memory_mib": 0.01737213134765625,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15722811392,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "dc057df906e654f03a6f0de0ca3ca812f841d53dfe6e720e9f6b028395c44af0"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              0.004456,
+              0.0049323,
+              0.0045422
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4950,
+              "expected_comparisons": 4950,
+              "distance_checks": 4950,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 146
+            },
+            "pair_digest": "dc057df906e654f03a6f0de0ca3ca812f841d53dfe6e720e9f6b028395c44af0",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15724281856,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "dc057df906e654f03a6f0de0ca3ca812f841d53dfe6e720e9f6b028395c44af0"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4950,
+              "expected_comparisons": 4950,
+              "distance_checks": 4950,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 146
+            },
+            "pair_digest": "dc057df906e654f03a6f0de0ca3ca812f841d53dfe6e720e9f6b028395c44af0",
+            "current_memory_bytes": 18152,
+            "peak_memory_bytes": 19176,
+            "peak_memory_mib": 0.01828765869140625,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 100,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15719723008,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "dc057df906e654f03a6f0de0ca3ca812f841d53dfe6e720e9f6b028395c44af0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "num_particles": 1000,
+        "distribution": "uniform",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "optimized",
+        "baseline"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              0.1019297,
+              0.1345358,
+              0.3066127
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 499500,
+              "expected_comparisons": 499500,
+              "distance_checks": 4944,
+              "skipped_comparisons": 494556,
+              "skipped_comparison_percentage": 99.0102102102102,
+              "collision_count": 152
+            },
+            "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15719272448,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 499500,
+              "expected_comparisons": 499500,
+              "distance_checks": 4944,
+              "skipped_comparisons": 494556,
+              "skipped_comparison_percentage": 99.0102102102102,
+              "collision_count": 152
+            },
+            "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306",
+            "current_memory_bytes": 18760,
+            "peak_memory_bytes": 18760,
+            "peak_memory_mib": 0.01789093017578125,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15704686592,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              0.0056232,
+              0.0052364,
+              0.0056719
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4944,
+              "expected_comparisons": 499500,
+              "distance_checks": 4944,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 152
+            },
+            "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15714590720,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 4944,
+              "expected_comparisons": 499500,
+              "distance_checks": 4944,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 152
+            },
+            "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306",
+            "current_memory_bytes": 21560,
+            "peak_memory_bytes": 38336,
+            "peak_memory_mib": 0.03656005859375,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15715110912,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "num_particles": 1000,
+        "distribution": "clustered",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "baseline",
+        "optimized"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              0.2030812,
+              0.2109207,
+              0.1650302
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 499500,
+              "expected_comparisons": 499500,
+              "distance_checks": 124537,
+              "skipped_comparisons": 374963,
+              "skipped_comparison_percentage": 75.06766766766766,
+              "collision_count": 3570
+            },
+            "pair_digest": "cf3205ea92e878260bb4d8a4eb3289aad35df0c7a594f58d91765d0cde564242",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15687335936,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "cf3205ea92e878260bb4d8a4eb3289aad35df0c7a594f58d91765d0cde564242"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 499500,
+              "expected_comparisons": 499500,
+              "distance_checks": 124537,
+              "skipped_comparisons": 374963,
+              "skipped_comparison_percentage": 75.06766766766766,
+              "collision_count": 3570
+            },
+            "pair_digest": "cf3205ea92e878260bb4d8a4eb3289aad35df0c7a594f58d91765d0cde564242",
+            "current_memory_bytes": 360320,
+            "peak_memory_bytes": 360320,
+            "peak_memory_mib": 0.3436279296875,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15684292608,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "cf3205ea92e878260bb4d8a4eb3289aad35df0c7a594f58d91765d0cde564242"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              0.1053612,
+              0.1080656,
+              0.1030811
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 124537,
+              "expected_comparisons": 499500,
+              "distance_checks": 124537,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 3570
+            },
+            "pair_digest": "cf3205ea92e878260bb4d8a4eb3289aad35df0c7a594f58d91765d0cde564242",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15689011200,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "cf3205ea92e878260bb4d8a4eb3289aad35df0c7a594f58d91765d0cde564242"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 124537,
+              "expected_comparisons": 499500,
+              "distance_checks": 124537,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 3570
+            },
+            "pair_digest": "cf3205ea92e878260bb4d8a4eb3289aad35df0c7a594f58d91765d0cde564242",
+            "current_memory_bytes": 360096,
+            "peak_memory_bytes": 368832,
+            "peak_memory_mib": 0.35174560546875,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15700918272,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "cf3205ea92e878260bb4d8a4eb3289aad35df0c7a594f58d91765d0cde564242"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "num_particles": 1000,
+        "distribution": "worst-case",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "optimized",
+        "baseline"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              0.4139488,
+              0.4193776,
+              0.4694466
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 499500,
+              "expected_comparisons": 499500,
+              "distance_checks": 499500,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 14509
+            },
+            "pair_digest": "b2eb9bfeae92024993c07d98d4984ada6a4e933ae9c542fcbcd29b065af74bda",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15706939392,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "b2eb9bfeae92024993c07d98d4984ada6a4e933ae9c542fcbcd29b065af74bda"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 499500,
+              "expected_comparisons": 499500,
+              "distance_checks": 499500,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 14509
+            },
+            "pair_digest": "b2eb9bfeae92024993c07d98d4984ada6a4e933ae9c542fcbcd29b065af74bda",
+            "current_memory_bytes": 1453672,
+            "peak_memory_bytes": 1453672,
+            "peak_memory_mib": 1.3863296508789062,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15703404544,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "b2eb9bfeae92024993c07d98d4984ada6a4e933ae9c542fcbcd29b065af74bda"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              0.4136312,
+              0.3338366,
+              0.4167463
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 499500,
+              "expected_comparisons": 499500,
+              "distance_checks": 499500,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 14509
+            },
+            "pair_digest": "b2eb9bfeae92024993c07d98d4984ada6a4e933ae9c542fcbcd29b065af74bda",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15708143616,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "b2eb9bfeae92024993c07d98d4984ada6a4e933ae9c542fcbcd29b065af74bda"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 499500,
+              "expected_comparisons": 499500,
+              "distance_checks": 499500,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 14509
+            },
+            "pair_digest": "b2eb9bfeae92024993c07d98d4984ada6a4e933ae9c542fcbcd29b065af74bda",
+            "current_memory_bytes": 1453576,
+            "peak_memory_bytes": 1462536,
+            "peak_memory_mib": 1.3947830200195312,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 1000,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15703527424,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "b2eb9bfeae92024993c07d98d4984ada6a4e933ae9c542fcbcd29b065af74bda"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "num_particles": 5000,
+        "distribution": "uniform",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "baseline",
+        "optimized"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              2.5296882,
+              2.5637058,
+              2.5173406
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 12497500,
+              "expected_comparisons": 12497500,
+              "distance_checks": 125176,
+              "skipped_comparisons": 12372324,
+              "skipped_comparison_percentage": 98.99839167833566,
+              "collision_count": 3567
+            },
+            "pair_digest": "f6953a1b3b33798c512a61c7d7e0ed4877659e9d4bcd40de992ff7ac59a63797",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15704395776,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "f6953a1b3b33798c512a61c7d7e0ed4877659e9d4bcd40de992ff7ac59a63797"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 12497500,
+              "expected_comparisons": 12497500,
+              "distance_checks": 125176,
+              "skipped_comparisons": 12372324,
+              "skipped_comparison_percentage": 98.99839167833566,
+              "collision_count": 3567
+            },
+            "pair_digest": "f6953a1b3b33798c512a61c7d7e0ed4877659e9d4bcd40de992ff7ac59a63797",
+            "current_memory_bytes": 360200,
+            "peak_memory_bytes": 360200,
+            "peak_memory_mib": 0.34351348876953125,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15725993984,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "f6953a1b3b33798c512a61c7d7e0ed4877659e9d4bcd40de992ff7ac59a63797"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              0.1157054,
+              0.1040167,
+              0.0937866
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 125176,
+              "expected_comparisons": 12497500,
+              "distance_checks": 125176,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 3567
+            },
+            "pair_digest": "f6953a1b3b33798c512a61c7d7e0ed4877659e9d4bcd40de992ff7ac59a63797",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15723921408,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "f6953a1b3b33798c512a61c7d7e0ed4877659e9d4bcd40de992ff7ac59a63797"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 125176,
+              "expected_comparisons": 12497500,
+              "distance_checks": 125176,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 3567
+            },
+            "pair_digest": "f6953a1b3b33798c512a61c7d7e0ed4877659e9d4bcd40de992ff7ac59a63797",
+            "current_memory_bytes": 362664,
+            "peak_memory_bytes": 413040,
+            "peak_memory_mib": 0.3939056396484375,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "uniform",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15664738304,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "f6953a1b3b33798c512a61c7d7e0ed4877659e9d4bcd40de992ff7ac59a63797"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "num_particles": 5000,
+        "distribution": "clustered",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "optimized",
+        "baseline"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              5.0388575,
+              5.1097904,
+              4.8045483
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 12497500,
+              "expected_comparisons": 12497500,
+              "distance_checks": 3123724,
+              "skipped_comparisons": 9373776,
+              "skipped_comparison_percentage": 75.00520904180836,
+              "collision_count": 90098
+            },
+            "pair_digest": "841c6fd996e19b81904712a80ee80905539ad9fd74a7d0f72ed95429e08921be",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15636877312,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "841c6fd996e19b81904712a80ee80905539ad9fd74a7d0f72ed95429e08921be"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 12497500,
+              "expected_comparisons": 12497500,
+              "distance_checks": 3123724,
+              "skipped_comparisons": 9373776,
+              "skipped_comparison_percentage": 75.00520904180836,
+              "collision_count": 90098
+            },
+            "pair_digest": "841c6fd996e19b81904712a80ee80905539ad9fd74a7d0f72ed95429e08921be",
+            "current_memory_bytes": 9961216,
+            "peak_memory_bytes": 11324992,
+            "peak_memory_mib": 10.80035400390625,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15654453248,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "841c6fd996e19b81904712a80ee80905539ad9fd74a7d0f72ed95429e08921be"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              2.8081848,
+              2.6185346,
+              2.4949025
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 3123724,
+              "expected_comparisons": 12497500,
+              "distance_checks": 3123724,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 90098
+            },
+            "pair_digest": "841c6fd996e19b81904712a80ee80905539ad9fd74a7d0f72ed95429e08921be",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15660724224,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "841c6fd996e19b81904712a80ee80905539ad9fd74a7d0f72ed95429e08921be"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 3123724,
+              "expected_comparisons": 12497500,
+              "distance_checks": 3123724,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 90098
+            },
+            "pair_digest": "841c6fd996e19b81904712a80ee80905539ad9fd74a7d0f72ed95429e08921be",
+            "current_memory_bytes": 9961120,
+            "peak_memory_bytes": 11367496,
+            "peak_memory_mib": 10.840888977050781,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "clustered",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15652839424,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "841c6fd996e19b81904712a80ee80905539ad9fd74a7d0f72ed95429e08921be"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "num_particles": 5000,
+        "distribution": "worst-case",
+        "simulation_width": 100.0,
+        "simulation_height": 100.0,
+        "cell_size": 10.0,
+        "particle_radius": 0.5,
+        "random_seed": 42,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "order": [
+        "baseline",
+        "optimized"
+      ],
+      "workers": {
+        "baseline": {
+          "timing": {
+            "times": [
+              13.7634033,
+              14.6971213,
+              13.1495799
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 12497500,
+              "expected_comparisons": 12497500,
+              "distance_checks": 12497500,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 360778
+            },
+            "pair_digest": "2f70ce648da0256ff3862ec73de092f8efb8ee4faffcd25fb1dbefa5f5886602",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15666130944,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "2f70ce648da0256ff3862ec73de092f8efb8ee4faffcd25fb1dbefa5f5886602"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 12497500,
+              "expected_comparisons": 12497500,
+              "distance_checks": 12497500,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 360778
+            },
+            "pair_digest": "2f70ce648da0256ff3862ec73de092f8efb8ee4faffcd25fb1dbefa5f5886602",
+            "current_memory_bytes": 39867848,
+            "peak_memory_bytes": 45299080,
+            "peak_memory_mib": 43.20056915283203,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "baseline",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15581360128,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "2f70ce648da0256ff3862ec73de092f8efb8ee4faffcd25fb1dbefa5f5886602"
+            }
+          }
+        },
+        "optimized": {
+          "timing": {
+            "times": [
+              9.9725345,
+              9.9619147,
+              11.6663786
+            ],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 12497500,
+              "expected_comparisons": 12497500,
+              "distance_checks": 12497500,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 360778
+            },
+            "pair_digest": "2f70ce648da0256ff3862ec73de092f8efb8ee4faffcd25fb1dbefa5f5886602",
+            "provenance": {
+              "mode": "timing",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15641354240,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "2f70ce648da0256ff3862ec73de092f8efb8ee4faffcd25fb1dbefa5f5886602"
+            }
+          },
+          "memory": {
+            "times": [],
+            "status": "ok",
+            "workload": {
+              "candidate_comparisons": 12497500,
+              "expected_comparisons": 12497500,
+              "distance_checks": 12497500,
+              "skipped_comparisons": 0,
+              "skipped_comparison_percentage": 0.0,
+              "collision_count": 360778
+            },
+            "pair_digest": "2f70ce648da0256ff3862ec73de092f8efb8ee4faffcd25fb1dbefa5f5886602",
+            "current_memory_bytes": 39867752,
+            "peak_memory_bytes": 45341040,
+            "peak_memory_mib": 43.24058532714844,
+            "provenance": {
+              "mode": "memory",
+              "algorithm": "optimized",
+              "configuration": {
+                "num_particles": 5000,
+                "distribution": "worst-case",
+                "simulation_width": 100.0,
+                "simulation_height": 100.0,
+                "cell_size": 10.0,
+                "particle_radius": 0.5,
+                "random_seed": 42,
+                "warmup_runs": 1,
+                "measured_runs": 3
+              },
+              "configured_process_memory_bytes": 10737418240,
+              "available_memory_bytes": 15817244672,
+              "target_process_memory_bytes": 10737418240,
+              "reserve_calculation_available": true,
+              "applied_process_memory_bytes": 10737418240,
+              "garbage_collection": {
+                "enabled": true,
+                "thresholds": [
+                  2000,
+                  10,
+                  0
+                ],
+                "explicit_collection_between_repetitions": false
+              },
+              "status": "ok",
+              "pair_digest": "2f70ce648da0256ff3862ec73de092f8efb8ee4faffcd25fb1dbefa5f5886602"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "profiles": {
+    "baseline": {
+      "times": [],
+      "status": "ok",
+      "workload": {
+        "candidate_comparisons": 499500,
+        "expected_comparisons": 499500,
+        "distance_checks": 4944,
+        "skipped_comparisons": 494556,
+        "skipped_comparison_percentage": 99.0102102102102,
+        "collision_count": 152
+      },
+      "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306",
+      "provenance": {
+        "mode": "profile",
+        "algorithm": "baseline",
+        "configuration": {
+          "num_particles": 1000,
+          "distribution": "uniform",
+          "simulation_width": 100.0,
+          "simulation_height": 100.0,
+          "cell_size": 10.0,
+          "particle_radius": 0.5,
+          "random_seed": 42,
+          "warmup_runs": 0,
+          "measured_runs": 1
+        },
+        "configured_process_memory_bytes": 10737418240,
+        "available_memory_bytes": 15771492352,
+        "target_process_memory_bytes": 10737418240,
+        "reserve_calculation_available": true,
+        "applied_process_memory_bytes": 10737418240,
+        "garbage_collection": {
+          "enabled": true,
+          "thresholds": [
+            2000,
+            10,
+            0
+          ],
+          "explicit_collection_between_repetitions": false
+        },
+        "status": "ok",
+        "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306"
+      }
+    },
+    "optimized": {
+      "times": [],
+      "status": "ok",
+      "workload": {
+        "candidate_comparisons": 4944,
+        "expected_comparisons": 499500,
+        "distance_checks": 4944,
+        "skipped_comparisons": 0,
+        "skipped_comparison_percentage": 0.0,
+        "collision_count": 152
+      },
+      "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306",
+      "provenance": {
+        "mode": "profile",
+        "algorithm": "optimized",
+        "configuration": {
+          "num_particles": 1000,
+          "distribution": "uniform",
+          "simulation_width": 100.0,
+          "simulation_height": 100.0,
+          "cell_size": 10.0,
+          "particle_radius": 0.5,
+          "random_seed": 42,
+          "warmup_runs": 0,
+          "measured_runs": 1
+        },
+        "configured_process_memory_bytes": 10737418240,
+        "available_memory_bytes": 15767224320,
+        "target_process_memory_bytes": 10737418240,
+        "reserve_calculation_available": true,
+        "applied_process_memory_bytes": 10737418240,
+        "garbage_collection": {
+          "enabled": true,
+          "thresholds": [
+            2000,
+            10,
+            0
+          ],
+          "explicit_collection_between_repetitions": false
+        },
+        "status": "ok",
+        "pair_digest": "93e57339d370b6f476a5706e7b09c5d23f30af67892ba1dfec3974c664107306"
+      }
+    }
+  },
+  "issues": [],
+  "status": "complete"
+}

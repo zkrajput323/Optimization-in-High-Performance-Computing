@@ -1,0 +1,43 @@
+baseline, 1,000 uniform particles, seed 42
+Instrumented profile. Internal time excludes subcalls; cumulative time includes them.
+Total calls: 21,235
+Primitive calls: 21,235
+Total profiled time: 0.120652300 seconds
+
+Top 20 by internal time
+         21235 function calls in 0.121 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.107    0.107    0.121    0.121 baseline.py:7(baseline_collision_detection)
+     4944    0.008    0.000    0.012    0.000 collision_utils.py:24(particles_overlap)
+     9888    0.003    0.000    0.003    0.000 {built-in method math.isfinite}
+     4944    0.002    0.000    0.002    0.000 {built-in method math.hypot}
+     1000    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+      152    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+      152    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+      152    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        1    0.000    0.000    0.000    0.000 <string>:2(__init__)
+
+
+
+Top 20 by cumulative time
+         21235 function calls in 0.121 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.107    0.107    0.121    0.121 baseline.py:7(baseline_collision_detection)
+     4944    0.008    0.000    0.012    0.000 collision_utils.py:24(particles_overlap)
+     9888    0.003    0.000    0.003    0.000 {built-in method math.isfinite}
+     4944    0.002    0.000    0.002    0.000 {built-in method math.hypot}
+     1000    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+      152    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+      152    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+      152    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        1    0.000    0.000    0.000    0.000 <string>:2(__init__)
+
+

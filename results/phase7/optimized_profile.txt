@@ -1,0 +1,49 @@
+optimized, 1,000 uniform particles, seed 42
+Instrumented profile. Internal time excludes subcalls; cumulative time includes them.
+Total calls: 23,236
+Primitive calls: 23,236
+Total profiled time: 0.020786600 seconds
+
+Top 20 by internal time
+         23236 function calls in 0.021 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     4944    0.008    0.000    0.013    0.000 collision_utils.py:24(particles_overlap)
+        1    0.006    0.006    0.021    0.021 optimized.py:16(optimized_collision_detection)
+     9888    0.003    0.000    0.003    0.000 {built-in method math.isfinite}
+     4944    0.002    0.000    0.002    0.000 {built-in method math.hypot}
+     1000    0.000    0.000    0.000    0.000 {method 'setdefault' of 'dict' objects}
+     1000    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+     1000    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+      152    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+      152    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+      152    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        1    0.000    0.000    0.000    0.000 <string>:2(__init__)
+        1    0.000    0.000    0.000    0.000 {method 'values' of 'dict' objects}
+
+
+
+Top 20 by cumulative time
+         23236 function calls in 0.021 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.006    0.006    0.021    0.021 optimized.py:16(optimized_collision_detection)
+     4944    0.008    0.000    0.013    0.000 collision_utils.py:24(particles_overlap)
+     9888    0.003    0.000    0.003    0.000 {built-in method math.isfinite}
+     4944    0.002    0.000    0.002    0.000 {built-in method math.hypot}
+     1000    0.000    0.000    0.000    0.000 {method 'setdefault' of 'dict' objects}
+     1000    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+     1000    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+      152    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+      152    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+      152    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        1    0.000    0.000    0.000    0.000 <string>:2(__init__)
+        1    0.000    0.000    0.000    0.000 {method 'values' of 'dict' objects}
+
+
