@@ -1,0 +1,192 @@
+{
+  "python_version": "3.14.3",
+  "python_implementation": "CPython",
+  "operating_system": "Windows",
+  "operating_system_version": "10.0.26300",
+  "processor_model": "Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz",
+  "cpu_architecture": "AMD64",
+  "logical_cpu_count": 8,
+  "available_system_memory_bytes": 15602171904,
+  "total_system_memory_bytes": 33652318208,
+  "matplotlib_version": "3.11.2",
+  "benchmark_started_utc": "2026-11-30T03:06:49.467547+00:00",
+  "git_commit": "ad90d20bdbc8c87db3d2c6dff807705253b25496",
+  "git_working_tree_status": "dirty",
+  "configurations": [
+    {
+      "num_particles": 100,
+      "distribution": "uniform",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 100,
+      "distribution": "clustered",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 100,
+      "distribution": "worst-case",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 500,
+      "distribution": "uniform",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 500,
+      "distribution": "clustered",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 500,
+      "distribution": "worst-case",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 1000,
+      "distribution": "uniform",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 1000,
+      "distribution": "clustered",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 1000,
+      "distribution": "worst-case",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 5000,
+      "distribution": "uniform",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 5000,
+      "distribution": "clustered",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 5000,
+      "distribution": "worst-case",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 10000,
+      "distribution": "uniform",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 10000,
+      "distribution": "clustered",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    },
+    {
+      "num_particles": 10000,
+      "distribution": "worst-case",
+      "simulation_width": 100.0,
+      "simulation_height": 100.0,
+      "cell_size": 10.0,
+      "particle_radius": 0.5,
+      "random_seed": 42,
+      "warmup_runs": 1,
+      "measured_runs": 5
+    }
+  ],
+  "timing_methodology": "perf_counter_ns around only the full algorithm call; median seconds",
+  "memory_methodology": "separate tracemalloc run; dataset created before tracing; bytes and MiB",
+  "resource_limits": {
+    "timeout_seconds": 300.0,
+    "memory_limit_mib": 10240,
+    "available_memory_reserve_mib": 2048,
+    "process_base_allowance_mib": 128,
+    "dataset_allowance_bytes_per_particle": 1024,
+    "result_allowance_bytes_per_same_cell_pair": 192
+  }
+}

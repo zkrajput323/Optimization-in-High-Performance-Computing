@@ -79,3 +79,62 @@ collision counts describe this model only.
 
 The numerical and boundary corrections preserve the brute-force traversal.
 Cell-based spatial partitioning is the planned HPC optimization.
+
+## Phase 5 baseline performance measurement
+
+Phase 5 measures the Phase 4 brute-force baseline before applying cell-based
+spatial partitioning. Run commands from the project root with the configured
+virtual environment.
+
+```powershell
+# Smoke test with 20 particles per distribution
+.\.venv\Scripts\python.exe -m benchmarks.benchmark --smoke --output-dir results/smoke
+
+# Full matrix, with separate timing and traced-memory workers
+.\.venv\Scripts\python.exe -m benchmarks.benchmark --output-dir results --timeout-seconds 300 --memory-limit-mib 10240
+
+# One distribution across all particle counts
+.\.venv\Scripts\python.exe -m benchmarks.benchmark --distributions clustered --output-dir results/clustered
+
+# One particle count across all distributions
+.\.venv\Scripts\python.exe -m benchmarks.benchmark --particle-counts 1000 --output-dir results/n1000
+
+# Three representative CPU profiles
+.\.venv\Scripts\python.exe -m benchmarks.profiler --output-dir results --timeout-seconds 300 --memory-limit-mib 10240
+
+# Generate five PNG charts from the exported summary CSV
+.\.venv\Scripts\python.exe -m benchmarks.graphs --results-csv results/baseline_results.csv --output-dir results/performance_charts
+
+# Run the full test suite
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+The full design uses 100, 500, 1,000, 5,000, and 10,000 particles with uniform,
+clustered, and worst-case distributions for 15 configurations. All runs use
+a 100.0 by 100.0 domain, cell size 10.0, radius 0.5, and seed 42. Increasing
+particle count in this fixed grid increases density. The experiment gives no
+basis to assume linear scaling for the future optimized algorithm under
+these conditions.
+
+Use `--help` for experiment overrides, including dimensions, cell size,
+radius, seed, warm-ups, repetitions, output directory, and resource limits.
+Use a new output directory when repeating experiments to preserve existing
+files. See [the results guide](results/README.md) for the CSV schema,
+validation, units, resource safeguards, and measurement limitations.
+
+The published Phase 5 files are the historical empirical baseline. Future
+runs identify the benchmark protocol, harness and algorithm source hashes,
+dependency versions, and worker resource and garbage collection settings.
+The OS enforces the worker process-memory cap. The available-memory reserve
+is a launch-time check and can change as other processes allocate memory.
+
+The harness checks common result invariants and delegates candidate and
+distance-check expectations to the selected algorithm's validator. Only
+the brute-force baseline is registered. Validation and pair fingerprinting
+run outside measurement. Cyclic garbage collection uses the worker's
+interpreter settings without explicit collections between repetitions.
+
+The test suite includes small resource, measurement-boundary, provenance,
+and graph-validation checks. Phase 7 should use the same protocol and GC
+policy for both algorithms and collect fresh paired baseline and optimized
+measurements if needed for a fair comparison.
